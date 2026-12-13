@@ -3,8 +3,10 @@ import { Canvas } from "@react-three/fiber";
 import { Environment, Center } from "@react-three/drei";
 
 import Shirt from "./Shirt";
+import Cup from "./Cup";
 import Backdrop from "./Backdrop";
 import CameraRig from "./CameraRig";
+import Focusable, { SLOTS } from "./Focusable";
 
 const CanvasModel = () => {
   return (
@@ -19,9 +21,14 @@ const CanvasModel = () => {
 
       <CameraRig>
         <Backdrop />
-        <Center>
-          <Shirt />
-        </Center>
+        <Focusable id="shirt" slot={SLOTS.middle}>
+          <Center>
+            <Shirt />
+          </Center>
+        </Focusable>
+        <Focusable id="cup" slot={SLOTS.left} homeOnly>
+          <Cup />
+        </Focusable>
       </CameraRig>
     </Canvas>
   );

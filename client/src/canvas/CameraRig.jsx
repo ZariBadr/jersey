@@ -10,13 +10,13 @@ const CameraRig = ({ children }) => {
   const snap = useSnapshot(state);
 
   useFrame((state, delta) => {
-    const isBreakpoint = window.innerWidth <= 1260;
     const isMobile = window.innerWidth <= 600;
 
-    let targetPosition = [-0.4, 0, 2];
+    let targetPosition = [0, 0, 2];
     if (snap.intro) {
-      if (isBreakpoint) targetPosition = [0, 0, 2];
-      if (isMobile) targetPosition = [0, 0.2, 2.5];
+      // home page: shirt centered and closer to the camera (bigger)
+      targetPosition = [0, 0, 1.5];
+      if (isMobile) targetPosition = [0, 0.2, 2];
     } else {
       if (isMobile) targetPosition = [0, 0, 2.5];
       else targetPosition = [0, 0, 2];
